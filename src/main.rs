@@ -1,3 +1,4 @@
+mod guard;
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::io::{BufRead, BufReader, Read, Write};
@@ -132,16 +133,7 @@ pub fn crawl_domain_contacts(raw_url: &str, crawl_subpages: bool) -> Value {
     let mut scanned = 0usize;
     for p in paths {
         let url = format!("https://{dom}{p}");
-        if let Ok(o) = Command::new("/usr/bin/curl")
-            .args(["-sSL", "--max-time", "6", "-A", "Mozilla/5.0 (compatible; BahaTechContactBot/1.0)", &url])
-            .output()
-        {
-            if !o.stdout.is_empty() {
-                scanned += 1;
-                corpus.push('\n');
-                corpus.push_str(&String::from_utf8_lossy(&o.stdout));
-            }
-        }
+        { let body = guard::safe_curl(&url, "Mozilla/5.0 (compatible; BahaTechContactBot/1.0)", 6, false, false); if !body.is_empty() { scanned += 1; corpus.push('\n'); corpus.push_str(&body); } }
     }
     extract_contacts_from_corpus(&dom, scanned, &corpus)
 }
@@ -247,10 +239,14 @@ fn handle_http(mut stream: TcpStream) {
     let method = parts.next().unwrap_or("");
     let path = parts.next().unwrap_or("/");
     let mut content_len = 0usize;
+    let mut gw_secret = String::new();
     loop {
         let mut line = String::new();
         if reader.read_line(&mut line).unwrap_or(0) == 0 || line == "\r\n" || line == "\n" {
             break;
+        }
+        if line.to_ascii_lowercase().starts_with("x-mcpize-proxy-secret:") {
+            gw_secret = line.splitn(2, ':').nth(1).unwrap_or("").trim().to_string();
         }
         if line.to_ascii_lowercase().starts_with("content-length:") {
             content_len = line.split(':').nth(1).unwrap_or("0").trim().parse().unwrap_or(0);
@@ -261,6 +257,11 @@ fn handle_http(mut stream: TcpStream) {
         let _ = reader.read_exact(&mut body);
     }
 
+    if method == "POST" && path.starts_with("/mcp") && !guard::gateway_allows(&gw_secret) {
+        let msg = "{\"error\":\"unauthorized gateway\"}";
+        let _ = stream.write_all(format!("HTTP/1.1 401 Unauthorized\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", msg.len(), msg).as_bytes());
+        return;
+    }
     let resp_json = if method == "POST" && path.starts_with("/mcp") {
         let req: Value = serde_json::from_slice(&body).unwrap_or(Value::Null);
         let id = req.get("id").cloned().unwrap_or(json!(1));
