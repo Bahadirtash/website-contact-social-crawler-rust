@@ -4,6 +4,11 @@ version = "1.0.0"
 edition = "2021"
 license = "MIT"
 description = "256MB 100% Rust Multi-Page Contact, Email, Phone, WhatsApp, Impressum & 7-Network Social Crawler + Standby MCP"
+repository = "https://github.com/Bahadirtash/website-contact-social-crawler-rust"
+homepage = "https://omni.bahatechsoftware.com"
+readme = "README.md"
+categories = ["command-line-utilities", "web-programming"]
+keywords = ["crawler", "scraper", "contacts", "socials", "mcp"]
 
 [workspace]
 
