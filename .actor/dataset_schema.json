@@ -1,0 +1,29 @@
+{
+  "actorSpecification": 1,
+  "fields": {
+    "type": "object",
+    "properties": {
+      "domain": { "type": "string", "description": "Normalized company domain" },
+      "pagesScanned": { "type": "integer", "description": "Number of pages crawled on domain" },
+      "emails": { "type": "array", "description": "De-obfuscated business contact emails" },
+      "phones": { "type": "array", "description": "Extracted tel: and international phone numbers" },
+      "whatsapp": { "type": "string", "description": "Discovered WhatsApp wa.me / api.whatsapp.com link" },
+      "linkedin": { "type": "string", "description": "LinkedIn URL" },
+      "instagram": { "type": "string", "description": "Instagram URL" },
+      "facebook": { "type": "string", "description": "Facebook URL" },
+      "twitterX": { "type": "string", "description": "X / Twitter URL" },
+      "youtube": { "type": "string", "description": "YouTube URL" },
+      "tiktok": { "type": "string", "description": "TikTok URL" },
+      "github": { "type": "string", "description": "GitHub URL" }
+    }
+  },
+  "views": {
+    "overview": {
+      "title": "Website Contacts & Social Profiles",
+      "transformation": {
+        "fields": ["domain", "pagesScanned", "emails", "phones", "whatsapp", "linkedin", "instagram", "facebook", "twitterX", "github"]
+      },
+      "display": { "component": "table" }
+    }
+  }
+}

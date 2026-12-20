@@ -1,0 +1,22 @@
+{
+  "title": "Rust Website Contact, WhatsApp & Social Crawler Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "websites": {
+      "title": "Websites or Domains to Crawl",
+      "type": "array",
+      "description": "Company URLs or domains to crawl across homepage, /contact, /about, and /impressum.",
+      "editor": "stringList",
+      "default": [
+        "https://omni.bahatechsoftware.com"
+      ]
+    },
+    "crawlContactSubpages": {
+      "title": "Crawl /contact, /about & /impressum Subpages",
+      "type": "boolean",
+      "description": "Automatically crawl contact and EU/DE Impressum subpages for hidden emails and phone numbers.",
+      "default": true
+    }
+  }
+}

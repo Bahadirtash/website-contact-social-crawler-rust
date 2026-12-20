@@ -1,0 +1,26 @@
+{
+  "actorSpecification": 1,
+  "name": "website-contact-social-crawler-rust",
+  "title": "16x Lighter Rust Contact, Email, WhatsApp & Social Crawler",
+  "description": "256MB 100% Pure Rust alternative to 4GB browser contact scrapers (zero minimum fee): crawls homepage + /contact + /about + /impressum to extract de-obfuscated emails, phones, WhatsApp links, and 7 social networks.",
+  "version": "1.0",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "usesStandbyMode": true,
+  "webServerMcpPath": "/mcp",
+  "webServerSchema": "./openapi.json",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  },
+  "output": {
+    "actorOutputSchemaVersion": 1,
+    "title": "Extracted Website Contacts, WhatsApp & Social Profiles",
+    "properties": {
+      "contacts": {
+        "type": "string",
+        "title": "Extracted Website Contact Records",
+        "template": "{{links.apiDefaultDatasetUrl}}/items"
+      }
+    }
+  }
+}
