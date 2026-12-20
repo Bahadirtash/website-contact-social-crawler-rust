@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.bahatechsoftware.omni/website-contact-social-crawler-rust",
+  "title": "256MB Rust Contact, WhatsApp & Social Crawler",
+  "description": "16x lighter 100% Rust multi-page contact email, phone, WhatsApp & 7-social MCP server.",
+  "repository": {
+    "url": "https://github.com/Bahadirtash/website-contact-social-crawler-rust",
+    "source": "github"
+  },
+  "websiteUrl": "https://apify.com/bahatech/website-contact-social-crawler-rust",
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://bahatech--website-contact-social-crawler-rust.apify.actor/mcp"
+    }
+  ]
+}

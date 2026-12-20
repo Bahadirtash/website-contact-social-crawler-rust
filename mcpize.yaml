@@ -1,0 +1,18 @@
+version: 1
+name: website-contact-social-crawler-rust
+description: "256MB Rust contact, WhatsApp and social profile crawler."
+runtime: container
+build:
+  dockerfile: Dockerfile
+startCommand:
+  type: http
+  command: /usr/local/bin/actor-bin
+pricing:
+  protocol: x402
+  network: base
+  recipient: "0xaDeB173949D1a810C77f4DF1647BdF011eb010de"
+  asset: usdc
+  tools:
+    - name: crawl_website_contacts_socials
+      price: "0.02"
+      description: "Crawl a website for emails, phones, WhatsApp and social links"
